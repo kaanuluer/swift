@@ -1,0 +1,150 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://swift.monitoring/schemas/SuspiciousTransactionEvent.json",
+  "title": "SuspiciousTransactionEvent",
+  "description": "Şüpheli İşlem Olayı - ISO 20022 pacs.008 (FIToFICustomerCreditTransfer) alanlarına dayalı. SWIFT CSP 2025 uyumlu.",
+  "type": "object",
+  "required": [
+    "eventId",
+    "eventTimestamp",
+    "sourceSystem",
+    "messageId",
+    "creationDateTime",
+    "instructionId",
+    "endToEndId",
+    "instructedAmount",
+    "debtor",
+    "creditor",
+    "ruleIds",
+    "riskScore",
+    "reasonCodes",
+    "humanInTheLoopRequired"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Olayın benzersiz tanımlayıcısı"
+    },
+    "eventTimestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Olay oluşturulma zamanı ISO 8601"
+    },
+    "sourceSystem": {
+      "type": "string",
+      "enum": ["SWIFT_Alliance_Access", "SWIFT_Alliance_Cloud"],
+      "description": "Kaynak sistem"
+    },
+    "messageId": {
+      "type": "string",
+      "description": "pacs.008 GrpHdr.MessageIdentification"
+    },
+    "creationDateTime": {
+      "type": "string",
+      "format": "date-time",
+      "description": "pacs.008 GrpHdr.CreationDateTime"
+    },
+    "numberOfTransactions": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9]{1,15}$",
+      "description": "pacs.008 GrpHdr.NumberOfTransactions"
+    },
+    "instructionId": {
+      "type": "string",
+      "maxLength": 35,
+      "description": "pacs.008 CdtTrfTxInf.PmtId.InstructionId"
+    },
+    "endToEndId": {
+      "type": "string",
+      "maxLength": 35,
+      "description": "pacs.008 CdtTrfTxInf.PmtId.EndToEndId"
+    },
+    "transactionId": {
+      "type": ["string", "null"],
+      "maxLength": 35,
+      "description": "pacs.008 CdtTrfTxInf.PmtId.TxId"
+    },
+    "instructedAmount": {
+      "type": "object",
+      "description": "pacs.008 CdtTrfTxInf.InstdAmt",
+      "required": ["value", "currency"],
+      "properties": {
+        "value": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]{1,5}$",
+          "description": "Tutar (decimal string)"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "description": "ISO 4217 para birimi kodu"
+        }
+      }
+    },
+    "debtor": {
+      "type": "object",
+      "description": "pacs.008 CdtTrfTxInf.Dbtr / DbtrAcct / DbtrAgt",
+      "required": [],
+      "properties": {
+        "name": { "type": ["string", "null"], "maxLength": 140 },
+        "accountId": { "type": ["string", "null"], "maxLength": 34 },
+        "agentBic": { "type": ["string", "null"], "maxLength": 11 },
+        "agentName": { "type": ["string", "null"], "maxLength": 140 }
+      }
+    },
+    "creditor": {
+      "type": "object",
+      "description": "pacs.008 CdtTrfTxInf.Cdtr / CdtrAcct / CdtrAgt",
+      "required": [],
+      "properties": {
+        "name": { "type": ["string", "null"], "maxLength": 140 },
+        "accountId": { "type": ["string", "null"], "maxLength": 34 },
+        "agentBic": { "type": ["string", "null"], "maxLength": 11 },
+        "agentName": { "type": ["string", "null"], "maxLength": 140 }
+      }
+    },
+    "purpose": {
+      "type": ["string", "null"],
+      "maxLength": 35,
+      "description": "pacs.008 CdtTrfTxInf.Purp"
+    },
+    "remittanceInformation": {
+      "type": ["string", "null"],
+      "maxLength": 140,
+      "description": "pacs.008 CdtTrfTxInf.RmtInf.Unstrd"
+    },
+    "ruleIds": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "Tetiklenen kural tanımlayıcıları"
+    },
+    "riskScore": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Risk puanı 0.0–1.0"
+    },
+    "reasonCodes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "Şüphe neden kodları (SANCTIONS_HIT, PEP_MATCH, vb.)"
+    },
+    "humanInTheLoopRequired": {
+      "type": "boolean",
+      "const": true,
+      "description": "İnsan döngüde doğrulama zorunlu"
+    },
+    "caseId": {
+      "type": ["string", "null"],
+      "format": "uuid",
+      "description": "Vaka yönetimi ataması"
+    },
+    "rawMessageRef": {
+      "type": ["string", "null"],
+      "description": "Ham MX mesaj referansı (audit)"
+    }
+  }
+}

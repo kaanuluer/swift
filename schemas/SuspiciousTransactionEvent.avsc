@@ -1,0 +1,149 @@
+{
+  "namespace": "com.swift.monitoring.events",
+  "type": "record",
+  "name": "SuspiciousTransactionEvent",
+  "doc": "Şüpheli İşlem Olayı - ISO 20022 pacs.008 (FIToFICustomerCreditTransfer) alanlarına dayalı. SWIFT CSP 2025 uyumlu.",
+  "fields": [
+    {
+      "name": "eventId",
+      "type": "string",
+      "doc": "Olayın benzersiz tanımlayıcısı (UUID)"
+    },
+    {
+      "name": "eventTimestamp",
+      "type": "string",
+      "doc": "Olay oluşturulma zamanı ISO 8601"
+    },
+    {
+      "name": "sourceSystem",
+      "type": "string",
+      "doc": "Kaynak: SWIFT Alliance Access / Alliance Cloud"
+    },
+    {
+      "name": "messageId",
+      "type": "string",
+      "doc": "pacs.008 GrpHdr.MessageIdentification"
+    },
+    {
+      "name": "creationDateTime",
+      "type": "string",
+      "doc": "pacs.008 GrpHdr.CreationDateTime (ISO 8601)"
+    },
+    {
+      "name": "numberOfTransactions",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "pacs.008 GrpHdr.NumberOfTransactions"
+    },
+    {
+      "name": "instructionId",
+      "type": "string",
+      "doc": "pacs.008 CdtTrfTxInf.PmtId.InstructionId"
+    },
+    {
+      "name": "endToEndId",
+      "type": "string",
+      "doc": "pacs.008 CdtTrfTxInf.PmtId.EndToEndId"
+    },
+    {
+      "name": "transactionId",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "pacs.008 CdtTrfTxInf.PmtId.TxId"
+    },
+    {
+      "name": "instructedAmount",
+      "type": {
+        "type": "record",
+        "name": "ActiveCurrencyAndAmount",
+        "doc": "pacs.008 CdtTrfTxInf.InstdAmt (ISO 4217)",
+        "fields": [
+          { "name": "value", "type": "string", "doc": "Tutar (decimal string)" },
+          { "name": "currency", "type": "string", "doc": "ISO 4217 para birimi kodu" }
+        ]
+      },
+      "doc": "Talep edilen transfer tutarı"
+    },
+    {
+      "name": "debtor",
+      "type": {
+        "type": "record",
+        "name": "PartyIdentification",
+        "doc": "pacs.008 CdtTrfTxInf.Dbtr / DbtrAcct / DbtrAgt",
+        "fields": [
+          { "name": "name", "type": ["null", "string"], "default": null },
+          { "name": "accountId", "type": ["null", "string"], "default": null, "doc": "IBAN veya hesap no" },
+          { "name": "agentBic", "type": ["null", "string"], "default": null, "doc": "Finansal kurum BIC" },
+          { "name": "agentName", "type": ["null", "string"], "default": null }
+        ]
+      },
+      "doc": "Borçlu taraf bilgisi"
+    },
+    {
+      "name": "creditor",
+      "type": {
+        "type": "record",
+        "name": "PartyIdentification",
+        "doc": "pacs.008 CdtTrfTxInf.Cdtr / CdtrAcct / CdtrAgt",
+        "fields": [
+          { "name": "name", "type": ["null", "string"], "default": null },
+          { "name": "accountId", "type": ["null", "string"], "default": null },
+          { "name": "agentBic", "type": ["null", "string"], "default": null },
+          { "name": "agentName", "type": ["null", "string"], "default": null }
+        ]
+      },
+      "doc": "Alacaklı taraf bilgisi"
+    },
+    {
+      "name": "purpose",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "pacs.008 CdtTrfTxInf.Purp (Proprietary veya code)"
+    },
+    {
+      "name": "remittanceInformation",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "pacs.008 CdtTrfTxInf.RmtInf.Unstrd"
+    },
+    {
+      "name": "ruleIds",
+      "type": {
+        "type": "array",
+        "items": "string"
+      },
+      "doc": "Tetiklenen kural tanımlayıcıları (AML/Yaptırım)"
+    },
+    {
+      "name": "riskScore",
+      "type": "double",
+      "doc": "0.0–1.0 arası risk puanı"
+    },
+    {
+      "name": "reasonCodes",
+      "type": {
+        "type": "array",
+        "items": "string"
+      },
+      "doc": "Şüphe neden kodları (örn. SANCTIONS_HIT, PEP_MATCH)"
+    },
+    {
+      "name": "humanInTheLoopRequired",
+      "type": "boolean",
+      "default": true,
+      "doc": "İnsan döngüde doğrulama zorunlu"
+    },
+    {
+      "name": "caseId",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Vaka yönetimine atandığında vaka ID"
+    },
+    {
+      "name": "rawMessageRef",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Ham MX mesaj referansı (audit)"
+    }
+  ]
+}

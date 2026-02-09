@@ -1,0 +1,10 @@
+{
+  "description": "OFAC SDN / EU / UN style sanctions list (sample). Replace with official export.",
+  "entries": [
+    { "name": "OFAC-DEMO Company", "list": "OFAC_SDN", "type": "entity", "aliases": ["OFAC DEMO"] },
+    { "name": "SANCTION-TEST Ltd", "list": "OFAC_SDN", "type": "entity" },
+    { "name": "BLOCKED-ENTITY", "list": "OFAC_SDN", "type": "entity" },
+    { "name": "TEST-HIT", "list": "SDN", "type": "individual" },
+    { "name": "EU Sanctions Demo Corp", "list": "EU", "type": "entity" }
+  ]
+}
